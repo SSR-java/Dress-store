@@ -17,7 +17,10 @@ public enum ErrorCode {
     PAYMENT_MISMATCH("ERR_400"),
     DUPLICATE_PAYMENT("ERR_409"),
     ORDER_CANCELLATION_ERROR("ERR_400"),
-    UNPROCESSED_ENTITY("ERR_422");
+    UNPROCESSED_ENTITY("ERR_422"),
+
+    //What need's to be added.
+    INVALID_PRODUCT("ERR_400");
 
     private final String code;
 

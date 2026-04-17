@@ -5,6 +5,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.time.LocalDateTime;
 
@@ -17,7 +18,7 @@ public class UpdateProductRequestDto {
     private String productName;
     private String category;
     private String brand;
-    private Double price;
+    private BigDecimal price;
     private String size;
     private String color;
     private Integer stock;

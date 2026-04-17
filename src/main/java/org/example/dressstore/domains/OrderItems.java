@@ -5,6 +5,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.math.BigDecimal;
 import java.math.BigInteger;
 
 @AllArgsConstructor
@@ -17,6 +18,6 @@ public class OrderItems {
     private BigInteger orderId;
     private BigInteger productId;
     private Integer quantity;
-    private Double price;
+    private BigDecimal price;
 
 }
