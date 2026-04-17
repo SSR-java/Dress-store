@@ -17,7 +17,7 @@ public class Payments {
 
     private BigInteger id;
     private BigInteger orderId;
-    private Double amount;
+    private BigDecimal amount;
     private String method;
     private String status;
     private LocalDateTime paymentDate;
