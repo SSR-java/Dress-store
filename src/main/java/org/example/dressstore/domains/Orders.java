@@ -1,5 +1,6 @@
 package org.example.dressstore.domains;
 
+import jakarta.persistence.Entity;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -13,6 +14,8 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 @Getter
 @Setter
+
+@Entity(name = "ordersDS")
 public class Orders {
 
     private BigInteger orderId;

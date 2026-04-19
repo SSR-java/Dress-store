@@ -1,5 +1,8 @@
 package org.example.dressstore.domains;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -16,10 +19,19 @@ import java.math.BigInteger;
 @NoArgsConstructor
 @Getter
 @Setter
+
+@Entity(name="cartDS")
 public class Cart {
 
+    @Id
     private BigInteger id;
+
+    @Column
     private BigInteger userId;
+
+    @Column
     private BigInteger productId;
+
+    @Column
     private Integer quantity;
 }
