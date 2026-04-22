@@ -23,19 +23,32 @@ public class Payments {
     @Id
     private BigInteger id;
 
-    @Column
+    @Column(
+            nullable = false
+    )
     private BigInteger orderId;
 
-    @Column
+    @Column(
+            nullable = false,
+            length = 12
+    )
     private BigDecimal amount;
 
-    @Column
+    @Column(
+            nullable = false,
+            length = 30
+    )
     private String method;
 
-    @Column
+    @Column(
+            nullable = false,
+            length = 20
+    )
     private String status;
 
-    @Column
+    @Column(
+            nullable = false
+    )
     private LocalDateTime paymentDate;
 
 }

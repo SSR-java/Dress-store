@@ -1,5 +1,6 @@
 package org.example.dressstore.domains;
 
+import jakarta.annotation.Nullable;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
@@ -7,6 +8,7 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.antlr.v4.runtime.misc.NotNull;
 
 import java.math.BigInteger;
 
@@ -26,22 +28,36 @@ public class Users {
     @Column
     private BigInteger id;
 
-    @Column
+    @Column(
+            nullable = false,
+            length = 100
+    )
     private String name;
 
-    @Column
+    @Column(
+            nullable = false,
+            length = 100,
+            unique = true
+    )
     private String email;
 
-    @Column
+    @Column(nullable = false)
     private String password;
 
-    @Column
+    @Column(
+            nullable = false,
+            length = 15,
+            unique = true
+    )
     private String phone;
 
-    @Column
+    @Column(nullable = false)
     private String address;
 
-    @Column
+    @Column(
+            nullable = false,
+            length = 20
+    )
     private String role;
 
 }

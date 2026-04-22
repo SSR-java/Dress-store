@@ -22,16 +22,25 @@ public class OrderItems {
     @Id
     private BigInteger Id;
 
-    @Column
+    @Column(
+            nullable = false
+    )
     private BigInteger orderId;
 
-    @Column
+    @Column(
+            nullable = false
+    )
     private BigInteger productId;
 
-    @Column
+    @Column(
+            nullable = false
+    )
     private Integer quantity;
 
-    @Column
+    @Column(
+            nullable = false,
+            length = 12
+    )
     private BigDecimal price;
 
 }

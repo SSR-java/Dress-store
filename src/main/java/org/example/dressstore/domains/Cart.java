@@ -26,12 +26,18 @@ public class Cart {
     @Id
     private BigInteger id;
 
-    @Column
+    @Column(
+            nullable = false
+    )
     private BigInteger userId;
 
-    @Column
+    @Column(
+            nullable = false
+    )
     private BigInteger productId;
 
-    @Column
+    @Column(
+            nullable = false
+    )
     private Integer quantity;
 }

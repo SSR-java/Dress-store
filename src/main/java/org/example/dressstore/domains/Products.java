@@ -23,31 +23,56 @@ public class Products {
     @Id
     private BigInteger productId;
 
-    @Column
+    @Column(
+            nullable = false,
+            length = 150
+    )
     private String productName;
 
-    @Column
+    @Column(
+            nullable = false,
+            length = 100,
+            unique = true
+    )
     private String category;
 
-    @Column
+    @Column(
+            nullable = false,
+            length = 100
+    )
     private String brand;
 
-    @Column
+    @Column(
+            nullable = false,
+            length = 12
+    )
     private BigDecimal price;
 
-    @Column
+    @Column(
+            nullable = false,
+            length = 20
+    )
     private String size;
 
-    @Column
+    @Column(
+            nullable = false,
+            length = 50
+    )
     private String color;
 
-    @Column
+    @Column(
+            nullable = false
+    )
     private Integer stock;
 
-    @Column
+    @Column(
+            nullable = false
+    )
     private String productDescription;
 
-    @Column
+    @Column(
+            nullable = false
+    )
     private LocalDateTime createdDate;
 
 }
