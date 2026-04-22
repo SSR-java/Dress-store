@@ -123,7 +123,7 @@ public class RequestValidator {
         product.setCategory(dto.getCategory());
         product.setBrand(dto.getBrand());
         product.setPrice(dto.getPrice());
-        product.setSize(dto.getSize());
+        product.setProductSize(dto.getSize());
         product.setColor(dto.getColor());
         product.setStock(dto.getStock());
         product.setProductDescription(dto.getProductDescription());
@@ -175,7 +175,7 @@ public class RequestValidator {
         product.setCategory(dto.getCategory());
         product.setBrand(dto.getBrand());
         product.setPrice(dto.getPrice());
-        product.setSize(dto.getSize());
+        product.setProductSize(dto.getSize());
         product.setColor(dto.getColor());
         product.setStock(dto.getStock());
         product.setProductDescription(dto.getProductDescription());

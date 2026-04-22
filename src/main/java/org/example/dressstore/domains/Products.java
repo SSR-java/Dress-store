@@ -35,8 +35,7 @@ public class Products {
 
     @Column(
             nullable = false,
-            length = 100,
-            unique = true
+            length = 100
     )
     private String category;
 
@@ -56,7 +55,7 @@ public class Products {
             nullable = false,
             length = 20
     )
-    private String size;
+    private String productSize;
 
     @Column(
             nullable = false,
