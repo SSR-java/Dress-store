@@ -1,8 +1,6 @@
 package org.example.dressstore.domains;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -21,6 +19,12 @@ import java.time.LocalDateTime;
 public class Products {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "dbSeq")
+    @SequenceGenerator(
+            name = "dbSeq",
+            sequenceName = "products_ds_seq",
+            allocationSize = 1
+    )
     private BigInteger productId;
 
     @Column(

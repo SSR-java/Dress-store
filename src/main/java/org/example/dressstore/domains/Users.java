@@ -1,9 +1,7 @@
 package org.example.dressstore.domains;
 
 import jakarta.annotation.Nullable;
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -25,7 +23,12 @@ import java.math.BigInteger;
 public class Users {
 
     @Id
-    @Column
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "dbSeq")
+    @SequenceGenerator(
+            name = "dbSeq",
+            sequenceName = "users_ds_seq",
+            allocationSize = 1
+    )
     private BigInteger id;
 
     @Column(

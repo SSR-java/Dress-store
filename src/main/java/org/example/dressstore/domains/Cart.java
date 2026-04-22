@@ -1,8 +1,6 @@
 package org.example.dressstore.domains;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -24,6 +22,12 @@ import java.math.BigInteger;
 public class Cart {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "dbSeq")
+    @SequenceGenerator(
+            name = "dbSeq",
+            sequenceName = "cart_ds_seq",
+            allocationSize = 1
+    )
     private BigInteger id;
 
     @Column(
