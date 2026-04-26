@@ -1,6 +1,7 @@
 package org.example.dressstore.services.impls;
 
 import org.example.dressstore.domains.Users;
+import org.example.dressstore.exception.BusinessException;
 import org.example.dressstore.helper.security.PasswordEncryption;
 import org.example.dressstore.repo.UserRepository;
 import org.example.dressstore.services.UserService;
@@ -34,6 +35,16 @@ public class UserServiceImpl implements UserService {
     @Override
     public Users login(String username, String password) {
 
+        Users u = repository.findByEmail(username);
+        if(u == null){
+            System.out.println("User not found");
+        }else {
+            try {
+                System.out.println(password.equals(encryption.decrypt(u.getPassword())));
+            } catch (Exception e) {
+                throw new RuntimeException(e);
+            }
+        }
         return null;
     }
 
