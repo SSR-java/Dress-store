@@ -1,7 +1,7 @@
 package org.example.dressstore;
 
 import org.example.dressstore.helper.validator.RequestValidator;
-import org.example.dressstore.helper.security.PasswordEncryption;
+import org.example.dressstore.security.PasswordEncryption;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.Bean;
