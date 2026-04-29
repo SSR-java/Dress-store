@@ -1,4 +1,4 @@
-package org.example.dressstore.helper.validator;
+package org.example.dressstore.validator;
 
 import org.example.dressstore.constants.ErrorCode;
 import org.example.dressstore.controller.dto.*;
