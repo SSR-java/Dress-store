@@ -2,7 +2,6 @@ package org.example.dressstore.controller;
 
 import org.example.dressstore.controller.dto.AddProductRequestDto;
 import org.example.dressstore.controller.dto.UpdateProductRequestDto;
-import org.example.dressstore.domains.Products;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 

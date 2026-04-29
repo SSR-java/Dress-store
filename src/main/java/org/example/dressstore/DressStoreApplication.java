@@ -1,7 +1,6 @@
 package org.example.dressstore;
 
-import org.example.dressstore.helper.validator.RequestValidator;
-import org.example.dressstore.security.PasswordEncryption;
+
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.Bean;
@@ -21,9 +20,6 @@ public class DressStoreApplication {
     public RequestValidator requestValidator(){
         return new RequestValidator();
     }
-
-    @Bean
-    public PasswordEncryption passwordEncryption() throws Exception {return new PasswordEncryption();}
 
 
 }

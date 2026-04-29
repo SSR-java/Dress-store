@@ -3,7 +3,7 @@ package org.example.dressstore.controller;
 import org.example.dressstore.controller.dto.RegisterRequestDto;
 import org.example.dressstore.domains.Users;
 import org.example.dressstore.services.UserService;
-import org.example.dressstore.helper.validator.RequestValidator;
+import org.example.dressstore.validator.RequestValidator;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -17,6 +17,7 @@ public class UserController {
 
     @Autowired
     RequestValidator requestValidator;
+
 
     @PostMapping("/register")
     ResponseEntity<?> register(@RequestBody RegisterRequestDto requestDto){
