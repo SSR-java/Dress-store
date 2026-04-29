@@ -1,8 +1,7 @@
 package org.example.dressstore.services.impls;
 
 import org.example.dressstore.domains.Users;
-import org.example.dressstore.exception.BusinessException;
-import org.example.dressstore.helper.security.PasswordEncryption;
+import org.example.dressstore.security.PasswordEncryption;
 import org.example.dressstore.repo.UserRepository;
 import org.example.dressstore.services.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
