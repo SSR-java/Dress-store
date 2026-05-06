@@ -1,5 +1,6 @@
 package org.example.dressstore.controller;
 
+import org.example.dressstore.controller.dto.LoginRequestDto;
 import org.example.dressstore.controller.dto.RegisterRequestDto;
 import org.example.dressstore.domains.Users;
 import org.example.dressstore.services.UserService;
@@ -20,16 +21,16 @@ public class UserController {
 
 
     @PostMapping("/register")
-    ResponseEntity<?> register(@RequestBody RegisterRequestDto requestDto){
+    ResponseEntity<String> register(@RequestBody RegisterRequestDto requestDto){
         Users user = requestValidator.getValidRegisterRequest(requestDto);
         userService.register(user);
-        return ResponseEntity.ok().build();
+        return ResponseEntity.ok("User Registered");
     }
 
     @PostMapping("/login")
-    ResponseEntity<?> login(@RequestParam String username, @RequestParam String password){
-        userService.login(username, password);
-        return ResponseEntity.ok().build();
+    ResponseEntity<String> login(@RequestBody LoginRequestDto dto){
+        userService.login(dto.getUsername(), dto.getPassword());
+        return ResponseEntity.ok("Login Successfully");
     }
 
     @GetMapping("/{id}")
