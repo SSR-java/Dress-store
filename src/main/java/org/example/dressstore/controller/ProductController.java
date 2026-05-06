@@ -3,32 +3,38 @@ package org.example.dressstore.controller;
 import org.example.dressstore.controller.dto.AddProductRequestDto;
 import org.example.dressstore.controller.dto.UpdateProductRequestDto;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/v1")
 public class ProductController {
 
+    @PreAuthorize("hasRole('ADMIN')")
     @PostMapping("/products")
     public ResponseEntity<?> addProduct(@RequestBody AddProductRequestDto dto){
         return ResponseEntity.ok().build();
     }
 
+    @PreAuthorize("hasAnyRole('ADMIN', 'USER')")
     @GetMapping("/products")
     public ResponseEntity<?> getAllProducts(){
         return ResponseEntity.ok().build();
     }
 
+    @PreAuthorize("hasAnyRole('ADMIN', 'USER')")
     @GetMapping("/products/{id}")
     public ResponseEntity<?> getProductById(@RequestParam Integer id){
         return ResponseEntity.ok().build();
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @PutMapping("/products/{id}")
     public ResponseEntity<?> updateProduct(@RequestBody UpdateProductRequestDto dto, @PathVariable Integer id){
         return ResponseEntity.ok().build();
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @DeleteMapping("/products/{id}")
     public ResponseEntity<?> deleteProduct(@PathVariable Integer id){
         return ResponseEntity.ok().build();
