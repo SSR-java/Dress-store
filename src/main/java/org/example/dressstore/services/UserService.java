@@ -4,7 +4,7 @@ import org.example.dressstore.domains.Users;
 
 public interface UserService  {
 
-    Users login(String username,  String password);
+    void login(String username,  String password);
 
     void register(Users user);
 
