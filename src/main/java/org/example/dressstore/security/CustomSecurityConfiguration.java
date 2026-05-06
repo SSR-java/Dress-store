@@ -33,6 +33,14 @@ public class CustomSecurityConfiguration {
                                 .requestMatchers("/api/v1/users/register").permitAll()
                                 .anyRequest().authenticated()
                 );
+
+        security.logout(logout -> logout
+                .logoutUrl("/api/v1/users/logout")
+                .invalidateHttpSession(true)
+                .clearAuthentication(true)
+                .deleteCookies("JSESSIONID")
+        );
+
         return security.build();
     }
 
