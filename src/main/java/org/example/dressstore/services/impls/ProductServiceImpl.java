@@ -14,7 +14,11 @@ public class ProductServiceImpl implements ProductService {
 
     @Override
     public Products getProductById(int id) {
-        return null;
+        if(!repository.existsById(id)){
+            return null;
+        }else {
+            return repository.getReferenceById(id);
+        }
     }
 
     @Override

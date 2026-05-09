@@ -27,9 +27,9 @@ public class ProductController {
     }
 
     @PreAuthorize("hasAnyRole('ADMIN', 'USER')")
-    @GetMapping("/products/{id}")
+    @GetMapping("/product")
     public ResponseEntity<?> getProductById(@RequestParam Integer id){
-        return ResponseEntity.ok().build();
+        return ResponseEntity.ok(productService.getProductById(id));
     }
 
     @PreAuthorize("hasRole('ADMIN')")
