@@ -1,5 +1,6 @@
 package org.example.dressstore.services.impls;
 
+import lombok.Getter;
 import org.example.dressstore.domains.Users;
 import org.example.dressstore.repo.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
