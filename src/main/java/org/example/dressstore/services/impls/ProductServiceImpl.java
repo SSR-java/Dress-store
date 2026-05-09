@@ -9,7 +9,7 @@ public class ProductServiceImpl implements ProductService {
 
     @Override
     public List<Products> getAllProducts() {
-        return List.of();
+        return repository.findAll();
     }
 
     @Override

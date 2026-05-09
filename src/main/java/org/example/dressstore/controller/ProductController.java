@@ -23,7 +23,7 @@ public class ProductController {
     @PreAuthorize("hasAnyRole('ADMIN', 'USER')")
     @GetMapping("/products")
     public ResponseEntity<?> getAllProducts(){
-        return ResponseEntity.ok().build();
+        return ResponseEntity.ok(productService.getAllProducts());
     }
 
     @PreAuthorize("hasAnyRole('ADMIN', 'USER')")
