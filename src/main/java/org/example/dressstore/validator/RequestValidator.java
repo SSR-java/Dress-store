@@ -10,6 +10,7 @@ import org.example.dressstore.exception.BusinessException;
 import org.springframework.http.HttpStatus;
 
 import java.math.BigDecimal;
+import java.math.BigInteger;
 import java.time.LocalDateTime;
 
 
@@ -64,8 +65,8 @@ public class RequestValidator {
         }
 
         Cart cart = new Cart();
-        cart.setUserId(dto.getUserId());
-        cart.setProductId(dto.getProductId());
+//        cart.setUserId(dto.getUserId());
+//        cart.setProductId(dto.getProductId());
         cart.setQuantity(dto.getQuantity());
 
         return cart;
@@ -95,7 +96,7 @@ public class RequestValidator {
             throw new BusinessException("Brand cannot be empty", ErrorCode.INVALID_PRODUCT, HttpStatus.BAD_REQUEST);
         }
 
-        if (dto.getPrice() == null && dto.getPrice().compareTo(BigDecimal.ZERO) <= 0) {
+        if (dto.getPrice() != null && dto.getPrice().compareTo(BigDecimal.ZERO) <= 0) {
             throw new BusinessException("Price must be greater than 0", ErrorCode.INVALID_PRODUCT, HttpStatus.BAD_REQUEST);
         }
 
@@ -201,7 +202,7 @@ public class RequestValidator {
 
         //mapping
         Payments payments = new Payments();
-        payments.setOrderId(dto.getOrderId());
+//        payments.setOrderId(dto.getOrderId());
         payments.setAmount(dto.getAmount());
         payments.setMethod("CARD");
         return payments;

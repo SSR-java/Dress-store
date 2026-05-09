@@ -1,11 +1,22 @@
 package org.example.dressstore.services.impls;
 
+import jakarta.transaction.Transactional;
 import org.example.dressstore.domains.Products;
+import org.example.dressstore.repo.ProductRepository;
 import org.example.dressstore.services.ProductService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.DataAccessException;
+import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
+@Service
+@Transactional
 public class ProductServiceImpl implements ProductService {
+
+    @Autowired
+    ProductRepository repository;
 
     @Override
     public List<Products> getAllProducts() {

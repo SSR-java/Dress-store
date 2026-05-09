@@ -2,6 +2,10 @@ package org.example.dressstore.controller;
 
 import org.example.dressstore.controller.dto.AddProductRequestDto;
 import org.example.dressstore.controller.dto.UpdateProductRequestDto;
+import org.example.dressstore.domains.Products;
+import org.example.dressstore.services.ProductService;
+import org.example.dressstore.validator.RequestValidator;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
@@ -9,6 +13,12 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/api/v1")
 public class ProductController {
+
+    @Autowired
+    ProductService productService;
+
+    @Autowired
+    RequestValidator requestValidator;
 
     @PreAuthorize("hasRole('ADMIN')")
     @PostMapping("/products")
