@@ -71,7 +71,9 @@ public class RequestValidator {
         return cart;
     }
 
-    public Products getValidUpdateProductRequest(UpdateProductRequestDto dto) {
+    public Products getValidUpdateProductRequest(UpdateProductRequestDto dto, Integer id) {
+
+        dto.setProductId(BigInteger.valueOf(id));
 
         if (dto.getProductId() == null) {
             throw new BusinessException(

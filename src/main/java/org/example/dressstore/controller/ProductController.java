@@ -35,7 +35,9 @@ public class ProductController {
     @PreAuthorize("hasRole('ADMIN')")
     @PutMapping("/products/{id}")
     public ResponseEntity<?> updateProduct(@RequestBody UpdateProductRequestDto dto, @PathVariable Integer id){
-        return ResponseEntity.ok().build();
+        Products product = requestValidator.getValidUpdateProductRequest(dto,id);
+        productService.updateProduct(product);
+        return ResponseEntity.ok("Product Updated successfully");
     }
 
     @PreAuthorize("hasRole('ADMIN')")

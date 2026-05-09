@@ -31,10 +31,24 @@ public class ProductServiceImpl implements ProductService {
     }
 
     @Override
-    public void updateProduct(Products product) {
-        /**
-         * Before updating the product we must have to check product exist.
-         */
+    public void updateProduct(Products productUpdateRequest) {
+
+        Products product = repository.getReferenceById(productUpdateRequest.getProductId().intValue());
+        System.out.println(product.getBrand());
+        if(product==null){
+            System.out.println("Product not found");
+        }else {
+            if (productUpdateRequest.getProductName()!= null) product.setProductName(productUpdateRequest.getProductName());
+            if (productUpdateRequest.getCategory()!= null) product.setCategory(productUpdateRequest.getCategory());
+            if (productUpdateRequest.getBrand()!= null) product.setBrand(productUpdateRequest.getBrand());
+            if (productUpdateRequest.getPrice()!= null) product.setPrice(productUpdateRequest.getPrice());
+            if (productUpdateRequest.getProductSize()!= null) product.setProductSize(productUpdateRequest.getProductSize());
+            if (productUpdateRequest.getColor()!= null) product.setColor(productUpdateRequest.getColor());
+            if (productUpdateRequest.getStock()!= null) product.setStock(productUpdateRequest.getStock());
+            if (productUpdateRequest.getProductDescription()!= null) product.setProductDescription(productUpdateRequest.getProductDescription());
+            product.setCreatedDate(LocalDateTime.now());
+        }
+
     }
 
     @Override
