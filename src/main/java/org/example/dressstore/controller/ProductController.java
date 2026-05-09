@@ -41,7 +41,8 @@ public class ProductController {
     @PreAuthorize("hasRole('ADMIN')")
     @DeleteMapping("/products/{id}")
     public ResponseEntity<?> deleteProduct(@PathVariable Integer id){
-        return ResponseEntity.ok().build();
+        productService.deleteProduct(id);
+        return ResponseEntity.ok("Product deleted successfully ");
     }
 
 }

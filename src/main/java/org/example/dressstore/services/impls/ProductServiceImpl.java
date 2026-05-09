@@ -39,7 +39,11 @@ public class ProductServiceImpl implements ProductService {
 
     @Override
     public void deleteProduct(int id) {
-
+        if(repository.existsById(id)){
+            repository.deleteById(id);
+        }else {
+            System.out.println("Product not found");
+        }
     }
 
 }
