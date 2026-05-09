@@ -13,7 +13,11 @@ public class ProductController {
     @PreAuthorize("hasRole('ADMIN')")
     @PostMapping("/products")
     public ResponseEntity<?> addProduct(@RequestBody AddProductRequestDto dto){
-        return ResponseEntity.ok().build();
+
+        Products product = requestValidator.getValidAddProductRequest(dto);
+        productService.addProduct(product);
+
+        return ResponseEntity.ok("Product added successfully");
     }
 
     @PreAuthorize("hasAnyRole('ADMIN', 'USER')")

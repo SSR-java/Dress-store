@@ -19,7 +19,11 @@ public class ProductServiceImpl implements ProductService {
 
     @Override
     public void addProduct(Products product) {
-
+        try{
+            repository.save(product);
+        }catch (DataAccessException e){
+            e.printStackTrace();
+        }
     }
 
     @Override
