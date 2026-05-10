@@ -3,12 +3,21 @@ package org.example.dressstore.services.impls;
 import org.example.dressstore.domains.Cart;
 import org.example.dressstore.repo.CartRepository;
 import org.example.dressstore.services.CartService;
+import org.example.dressstore.services.ProductService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+import java.util.Optional;
+
+
+@Service
 public class CartServiceImpl implements CartService {
+
+    @Autowired
+    ProductService productService;
 
     @Autowired
     CartRepository repository;
@@ -30,5 +39,10 @@ public class CartServiceImpl implements CartService {
     @Override
     public void removeFromCart(Integer cartId) {
 
+    }
+
+    @Override
+    public Optional<List<Cart>> getProductInfo(Integer userID) {
+        return repository.getCartByUserId(userID);
     }
 }

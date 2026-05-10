@@ -1,14 +1,16 @@
 package org.example.dressstore.controller;
 
 import org.example.dressstore.controller.dto.AddToCartRequestDto;
+import org.example.dressstore.controller.dto.CartInfoResponseDto;
 import org.example.dressstore.domains.Cart;
-import org.example.dressstore.domains.Products;
 import org.example.dressstore.services.CartService;
 import org.example.dressstore.validator.RequestValidator;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/v1/cart")
@@ -29,14 +31,29 @@ public class CartController {
     }
 
     @PreAuthorize("hasRole('USER')")
-    @GetMapping("/{userId}")
-    public ResponseEntity<?> getCartInfo(@RequestParam Integer userId){
-        Products products = new Products();
-        return ResponseEntity.ok().body(products);
+    @GetMapping
+    public ResponseEntity<?> getCartInfo(@RequestParam Integer userId) {
+        return cartService.getProductInfo(userId)
+                .map(cartList -> {
+                    // Map your Cart entities to CartInfoResponseDto
+                    List<CartInfoResponseDto> dtos = cartList.stream()
+                            .map(cart -> mapToDto(cart))
+                            .toList();
+                    return ResponseEntity.ok(dtos);
+                })
+                .orElse(ResponseEntity.notFound().build());
+    }
+
+    // Helper method or use a library like ModelMapper/MapStruct
+    private CartInfoResponseDto mapToDto(Cart cart) {
+        CartInfoResponseDto dto = new CartInfoResponseDto();
+        dto.setQuantity(cart.getQuantity());
+        dto.setProduct(cart.getProduct());
+        return dto;
     }
 
     @PreAuthorize("hasRole('USER')")
-    @DeleteMapping("/{userId}")
+    @DeleteMapping
     public ResponseEntity<?> deleteProductFormCart(@RequestParam Integer userId){
         return ResponseEntity.ok().body("Remove item from cart successfully");
     }
