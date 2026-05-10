@@ -54,9 +54,8 @@ public class RequestValidator {
 
     public Cart getValidCartRequest(AddToCartRequestDto dto){
 
-        if(dto.getUserId() == null || !dto.getUserId().toString().matches("^\\d+(\\.\\d{1,2})?$")){
-            throw  new BusinessException("Invalid user Id",ErrorCode.UNPROCESSED_ENTITY,HttpStatus.UNPROCESSABLE_ENTITY);
-        }
+        Products p = new Products();
+
         if(dto.getProductId() == null || !dto.getProductId().toString().matches("^\\d+(\\.\\d{1,2})?$")){
             throw  new BusinessException("Invalid product Id",ErrorCode.UNPROCESSED_ENTITY,HttpStatus.UNPROCESSABLE_ENTITY);
         }
@@ -64,9 +63,9 @@ public class RequestValidator {
             throw  new BusinessException("Invalid amount",ErrorCode.UNPROCESSED_ENTITY,HttpStatus.UNPROCESSABLE_ENTITY);
         }
 
+        p.setProductId(dto.getProductId());
         Cart cart = new Cart();
-//        cart.setUserId(dto.getUserId());
-//        cart.setProductId(dto.getProductId());
+        cart.setProduct(p);
         cart.setQuantity(dto.getQuantity());
 
         return cart;
