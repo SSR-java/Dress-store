@@ -30,15 +30,13 @@ public class Cart {
     )
     private BigInteger id;
 
-    @Column(
-            nullable = false
-    )
-    private BigInteger userId;
+    @ManyToOne
+    @JoinColumn(name = "user_id", nullable = false)
+    private Users user;
 
-    @Column(
-            nullable = false
-    )
-    private BigInteger productId;
+    @ManyToOne
+    @JoinColumn(name = "product_id", nullable = false)
+    private Products product;
 
     @Column(
             nullable = false
