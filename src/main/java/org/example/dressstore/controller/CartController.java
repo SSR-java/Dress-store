@@ -54,7 +54,8 @@ public class CartController {
 
     @PreAuthorize("hasRole('USER')")
     @DeleteMapping
-    public ResponseEntity<?> deleteProductFormCart(@RequestParam Integer userId){
+    public ResponseEntity<?> deleteProductFormCart(@RequestParam Integer cartId){
+        cartService.removeFromCart(cartId);
         return ResponseEntity.ok().body("Remove item from cart successfully");
     }
 }
