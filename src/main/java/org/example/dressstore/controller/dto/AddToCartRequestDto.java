@@ -13,7 +13,6 @@ import java.math.BigInteger;
 @Getter
 @Setter
 public class AddToCartRequestDto {
-    private BigInteger userId;
     private BigInteger productId;
     private Integer quantity;
 }
